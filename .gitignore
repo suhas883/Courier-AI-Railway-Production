@@ -1,0 +1,36 @@
+# Dependencies
+node_modules
+.bun
+
+# Build output
+dist
+server/public
+
+# Environment files
+.env
+.env.*
+neon*.json
+*_cred_*.json
+*_credential.json
+
+# n8n & Workflows (Secrets)
+n8n*.json
+workflow*.json
+*execution*.json
+active_workflow.json
+
+# OS files
+.DS_Store
+*.log
+
+# Replit specific
+.replit
+.config
+.local
+attached_assets
+
+# Vite cache
+vite.config.ts.*
+
+# Archives
+*.tar.gz
