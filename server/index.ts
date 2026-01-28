@@ -66,9 +66,8 @@ app.use((req, res, next) => {
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
-
-    res.status(status).json({ message });
-    throw err;
+    console.error(`[express] Error ${status}:`, err.message);
+    if (!res.headersSent) res.status(status).json({ message });
   });
 
   // importantly only setup vite in development and after
@@ -86,12 +85,15 @@ app.use((req, res, next) => {
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || "5000", 10);
+  httpServer.on("error", (err: NodeJS.ErrnoException) => {
+    console.error(`[express] Server error:`, err.message);
+    if (err.code === "EADDRINUSE") {
+      console.error(`[express] Port ${port} already in use`);
+    }
+    process.exit(1);
+  });
   httpServer.listen(
-    {
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    },
+    { port, host: "0.0.0.0" },
     () => {
       log(`serving on port ${port}`);
     },

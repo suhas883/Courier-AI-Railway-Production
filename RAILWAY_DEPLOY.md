@@ -19,17 +19,29 @@ If push fails (proxy/VPN/firewall), run it from your own terminal or fix Git/net
 ## 2. Import into Railway
 
 1. Open [Railway](https://railway.app) and sign in.
-2. **New Project** → **Deploy from GitHub repo**.
+2. **New Project** â†’ → **Deploy from GitHub repo**.
 3. Choose **suhas883/Courier-AI-Railway-Production**.
 4. Railway will detect the **Dockerfile** and use it for build & run.
 5. Add **environment variables** (e.g. `DATABASE_URL`, `PORT` is set by Railway).
-6. Deploy. Railway builds the image and runs `node dist/index.cjs` on the injected `PORT`.
+6. Deploy. Railway builds the image and runs `node dist/index.js` on the injected `PORT`.
 
-## What’s configured
+## What's configured
 
 - **`.gitignore`**: `replit_code` and other Replit-specific paths excluded.
-- **`Dockerfile`**: Multi-stage build, `npm run build` → `node dist/index.cjs`, `PORT` from env.
-- **Server**: Uses `process.env.PORT || "5000"`, so Railway’s `PORT` works.
+- **`Dockerfile`**: Multi-stage build, `npm run build` â†’ `node dist/index.js`, `PORT` from env.
+- **Server**: Uses `process.env.PORT || "5000"`, so Railway's `PORT` works.
+
+## How to see the frontend
+
+- The **frontend (React SPA) is served at the root URL**.
+- In Railway: **Project** -> **Service** -> **Settings** -> **Networking** -> **Generate Domain** (if needed). Use the **public URL** (e.g. `https://your-app.up.railway.app`).
+- Open that URL in a browser. The app serves the UI at `/` and the API at `/api/*` on the same domain.
+
+## If the app keeps crashing
+
+1. **`DATABASE_URL`** - Required. Add it under **Service** -> **Variables**: `DATABASE_URL` = your Postgres connection string (Railway Postgres or Neon).
+2. **Logs** - **Deployments** -> latest -> **View Logs**. Check for `DATABASE_URL must be set`, DB connection errors, or `EADDRINUSE`.
+3. **Recent fixes** - Removed `reusePort`; stopped re-throwing in the error handler (both could crash the process).
 
 ## Optional: Root directory
 
