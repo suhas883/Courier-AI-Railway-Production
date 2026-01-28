@@ -4,12 +4,11 @@ import * as schema from "@shared/schema";
 
 const { Pool } = pg;
 
-export let pool: pg.Pool | undefined = undefined;
-export let db: any = {};
-
-if (process.env.DATABASE_URL) {
-  pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  db = drizzle(pool, { schema });
-} else {
-  console.warn("WARNING: DATABASE_URL is not set. Database functionality is disabled.");
+if (!process.env.DATABASE_URL) {
+  throw new Error(
+    "DATABASE_URL must be set. Did you forget to provision a database?",
+  );
 }
+
+export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+export const db = drizzle(pool, { schema });

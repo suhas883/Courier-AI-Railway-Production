@@ -1,6 +1,5 @@
 # Dependencies
 node_modules
-.bun
 
 # Build output
 dist
@@ -9,15 +8,6 @@ server/public
 # Environment files
 .env
 .env.*
-neon*.json
-*_cred_*.json
-*_credential.json
-
-# n8n & Workflows (Secrets)
-n8n*.json
-workflow*.json
-*execution*.json
-active_workflow.json
 
 # OS files
 .DS_Store
@@ -28,6 +18,7 @@ active_workflow.json
 .config
 .local
 attached_assets
+replit_code
 
 # Vite cache
 vite.config.ts.*

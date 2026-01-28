@@ -42,5 +42,5 @@ EXPOSE 5000
 ENV NODE_ENV=production
 ENV PORT=5000
 
-# Start the application - Run DB push first
-CMD ["node", "dist/index.cjs"]
+# Start the application
+CMD ["node", "dist/index.js"]

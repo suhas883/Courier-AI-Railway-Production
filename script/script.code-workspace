@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../server"
+		},
+		{
+			"path": "../shared"
+		},
+		{
+			"path": "../sql"
+		},
+		{
+			"path": "../client"
+		},
+		{
+			"path": "../replit_code"
+		}
+	]
+}
