@@ -1,12 +1,11 @@
 import express, { type Express } from "express";
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const distRoot = path.join(process.cwd(), "dist");
+const distPath = path.join(distRoot, "public");
 
 export function serveStatic(app: Express) {
-  const distPath = path.resolve(__dirname, "public");
 
   console.log(`[Static] Serving files from: ${distPath}`);
 
@@ -24,12 +23,10 @@ export function serveStatic(app: Express) {
 
   app.use(express.static(distPath));
 
-  // Serve generated guides from locally written public/guides (matching routes.ts)
-  const guidesPath = path.resolve(__dirname, "public", "guides");
+  const guidesPath = path.join(distPath, "guides");
   console.log(`[Static] Guides directory: ${guidesPath}`);
 
-  // CHECK CLIENT PUBLIC DIR (Dev/Persistance fallback)
-  const clientPublicPath = path.resolve(__dirname, "../../client/public");
+  const clientPublicPath = path.join(process.cwd(), "client", "public");
   const clientGuidesPath = path.join(clientPublicPath, "guides");
 
   if (fs.existsSync(guidesPath)) {

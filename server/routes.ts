@@ -1,11 +1,8 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { trackWithTrackingMore } from "./trackingmore";
 import { enhanceTrackingWithAI } from "./gemini";
-import { db } from "./db";
-import { offers, trackRequestSchema } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { trackRequestSchema } from "@shared/schema";
 import { z } from "zod";
 import fs from "fs";
 import path from "path";
@@ -51,10 +48,7 @@ function detectCarrierFromNumber(trackingNumber: string): string {
   return "Unknown Carrier";
 }
 
-export async function registerRoutes(
-  httpServer: Server,
-  app: Express
-): Promise<Server> {
+export async function registerRoutes(app: Express): Promise<void> {
   // Health check endpoint
   app.get("/api/health", (_req, res) => {
     res.json({
@@ -418,6 +412,9 @@ export async function registerRoutes(
   // Also available as /api/publish for compatibility
   // Accepts both 'content' and 'html' fields for n8n compatibility
   app.post(["/api/save-page", "/api/publish"], async (req, res) => {
+    if (process.env.VERCEL) {
+      return res.status(501).json({ error: "Publish API disabled on Vercel (read-only filesystem)" });
+    }
     try {
       // DEBUG: File-based logging to catch n8n requests
       try {
@@ -833,5 +830,4 @@ Sitemap: https://livetrackings.com/sitemap.xml`;
     res.send(robots);
   });
 
-  return httpServer;
 }
